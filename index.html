@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turri3960 · Directo diario en Twitch</title>
+<meta name="description" content="Turri3960: streamer de variedad en español. Rocket League, risas con amigos y directo diario en Twitch. Horario, mejores clips y todas mis redes.">
+<meta property="og:title" content="Turri3960 · Directo diario en Twitch">
+<meta property="og:description" content="Rocket League, risas con amigos y directo diario. Horario, clips y redes.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#0a0907">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#0a0907;--card:#15130f;--card2:#1e1b15;--line:#ffffff14;--gold:#ffcc4d;--gold2:#f5a400;--ink:#f4efe4;--mute:#a59d8c;--live:#ff4655;--tw:#a970ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;
+  background-image:radial-gradient(800px 500px at 50% -120px,#ffcc4d22,transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,.brand{font-weight:900;font-style:italic;letter-spacing:-.5px}
+h2{font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--gold)}
+section{margin-top:44px}
+
+/* cabecera */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:18px}
+.logo{width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 2px #ffcc4d55,0 0 60px #ffcc4d40}
+.hero h1{font-size:clamp(40px,9vw,64px);line-height:1;background:linear-gradient(180deg,#fff 0%,#d9d4cb 45%,#8d877c 55%,#f4f1ea 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #00000080)}
+.tag{color:var(--mute);max-width:520px}
+.estado{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}
+.estado.vivo{border-color:#ff465566;background:#ff465518}.estado.vivo .dot{background:var(--live);box-shadow:0 0 0 0 #ff4655aa;animation:pulso 1.6s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px #ff465500}100%{box-shadow:0 0 0 0 #ff465500}}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:800;font-style:italic;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.oro{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1a1206;box-shadow:0 6px 24px #ffcc4d40}
+.btn.sec{background:var(--card2);border:1px solid var(--line)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+/* directo */
+.player{margin-top:26px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid #ff465555;box-shadow:0 0 40px #ff465522;background:#000}
+.player iframe{width:100%;height:100%;border:0}
+
+/* redes */
+.redes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.red{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.red:hover{border-color:var(--c);transform:translateY(-2px)}
+.red .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c)}
+.red .ic svg{width:20px;height:20px;fill:#fff}
+.red b{font-size:17px}.red span{color:var(--mute);font-size:13px}
+.red .n{font-size:26px;font-weight:900;font-style:italic;color:var(--ink);line-height:1.1}
+
+/* horario */
+.horario{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.dia.hoy{border-color:var(--gold);background:#ffcc4d10}
+.dia .d{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.dia .h{font-size:20px;font-weight:900;font-style:italic;margin-top:2px}
+.dia .j{font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dia.libre .h{color:#ffffff40;font-size:14px;font-style:normal;font-weight:600}
+.nota{color:var(--mute);font-size:13px;margin-top:10px}
+
+/* clips */
+.clips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.clips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.clip{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--card2);border:1px solid var(--line)}
+.clip img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.clip:hover img{transform:scale(1.05)}
+.clip .info{position:absolute;inset:auto 0 0 0;padding:40px 10px 10px;background:linear-gradient(transparent,#000d);font-size:13px;font-weight:600}
+.clip .v{color:var(--gold);font-weight:800;font-style:italic}
+.clip .play{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:#000a;display:grid;place-items:center}
+.clip .play svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+
+footer{margin-top:56px;text-align:center;color:var(--mute);font-size:13px}
+@media (max-width:640px){.redes{grid-template-columns:repeat(2,minmax(0,1fr))}.redes .red:last-child{grid-column:span 2}.horario{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding-top:16px}.clips{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img class="logo" src="logo.png" alt="Logo de Turri3960" width="132" height="132">
+    <h1>Turri3960</h1>
+    <p class="tag">Streamer de variedad en español. Rocket League, risas con los amigos y lo que surja. <b>Directo casi todos los días.</b></p>
+    <div class="estado" id="estado"><span class="dot"></span><span id="estadoTxt">Cargando…</span></div>
+    <div class="cta">
+      <a class="btn oro" href="https://www.twitch.tv/turri3960" target="_blank" rel="noopener" id="ctaTw">
+        <svg viewBox="0 0 24 24"><path d="M4.3 3 3 6.4v13.2h4.5V22h2.6l2.4-2.4h3.6L21 14.7V3H4.3Zm15 10.9-2.8 2.8H12l-2.4 2.4v-2.4H5.8V4.7h13.5v9.2ZM16.5 7.9v4.9h-1.7V7.9h1.7Zm-4.5 0v4.9h-1.7V7.9H12Z"/></svg>
+        <span>Seguir en Twitch</span></a>
+      <a class="btn sec" href="https://discord.gg/k9ztMURgDu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.8 16.8a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.5-4.4-.8-8.2-2.9-11.5ZM8.5 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+        <span>Únete al Discord</span></a>
+    </div>
+  </header>
+
+  <div class="player" id="player" hidden></div>
+
+  <section>
+    <h2>Mis redes</h2>
+    <div class="redes" id="redes"></div>
+  </section>
+
+  <section>
+    <h2>Horario de directos</h2>
+    <div class="horario" id="horario"></div>
+    <p class="nota" id="horaNota">Horas en tu zona horaria.</p>
+  </section>
+
+  <section id="secClips">
+    <h2>Mejores clips</h2>
+    <div class="clips" id="clips"></div>
+  </section>
+
+  <footer>© Turri3960 · <span id="act"></span></footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const ICON = {
+  twitch: '<path d="M4.3 3 3 6.4v13.2h4.5V22h2.6l2.4-2.4h3.6L21 14.7V3H4.3Zm15 10.9-2.8 2.8H12l-2.4 2.4v-2.4H5.8V4.7h13.5v9.2ZM16.5 7.9v4.9h-1.7V7.9h1.7Zm-4.5 0v4.9h-1.7V7.9H12Z"/>',
+  youtube: '<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3-5.8 3Z"/>',
+  tiktok: '<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-1.8-2.5V9.6a5.8 5.8 0 1 0 5 5.8V9a7.4 7.4 0 0 0 4.3 1.4V7.2a4.3 4.3 0 0 1-3.2-1.4Z"/>',
+  instagram: '<path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.3 2 9.7 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.7 2 14.3 2.1 16c.1 1.6.4 3 1.6 4.2s2.7 1.5 4.3 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.3 0-8Zm-2.1 9.8a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.6 4.6c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/>',
+  discord: '<path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.8 16.8a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.5-4.4-.8-8.2-2.9-11.5ZM8.5 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/>',
+};
+const REDES = [
+  { k: 'twitch', nombre: 'Twitch', txt: 'Directos', url: 'https://www.twitch.tv/turri3960', c: '#9146ff', unidad: 'seguidores' },
+  { k: 'tiktok', nombre: 'TikTok', txt: '@turri3960', url: 'https://www.tiktok.com/@turri3960', c: '#111', unidad: 'seguidores' },
+  { k: 'youtube', nombre: 'YouTube', txt: 'Clips y Shorts', url: 'https://www.youtube.com/@TurriStream', c: '#ff0033', unidad: 'suscriptores' },
+  { k: 'instagram', nombre: 'Instagram', txt: '@turri3960_', url: 'https://www.instagram.com/turri3960_/', c: 'linear-gradient(45deg,#f58529,#dd2a7b,#8134af)' },
+  { k: 'discord', nombre: 'Discord', txt: 'La comunidad', url: 'https://discord.gg/k9ztMURgDu', c: '#5865f2' },
+];
+const fmt = n => new Intl.NumberFormat('es-ES', { notation: n >= 10000 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(n);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hm = d => d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+function pintar(D) {
+  // ¿Sigue en directo? Si los datos tienen más de 40 min, no nos fiamos
+  const fresco = Date.now() - new Date(D.actualizado) < 40 * 60000;
+  const vivo = D.directo.vivo && fresco;
+  const est = $('estado');
+  est.classList.toggle('vivo', vivo);
+  if (vivo) {
+    $('estadoTxt').textContent = 'EN DIRECTO' + (D.directo.juego ? ' · ' + D.directo.juego : '');
+    $('ctaTw').querySelector('span').textContent = 'Ver el directo';
+    const p = $('player');
+    if (p.hidden) { p.hidden = false; p.innerHTML = `<iframe src="https://player.twitch.tv/?channel=turri3960&parent=${location.hostname}&muted=true" allowfullscreen title="Directo de Turri3960 en Twitch"></iframe>`; }
+  } else {
+    $('player').hidden = true; $('player').innerHTML = '';
+    const sig = D.horario.map(h => new Date(h.inicio)).find(d => d > Date.now());
+    if (sig) {
+      const hoy = new Date(), man = new Date(); man.setDate(hoy.getDate() + 1);
+      const dia = sig.toDateString() === hoy.toDateString() ? 'hoy' : sig.toDateString() === man.toDateString() ? 'mañana' :
+        sig.toLocaleDateString('es-ES', { weekday: 'long' });
+      $('estadoTxt').textContent = `Próximo directo: ${dia} a las ${hm(sig)}`;
+    } else $('estadoTxt').textContent = 'Ahora mismo offline';
+  }
+  // Redes
+  const seg = D.seguidores || {};
+  $('redes').innerHTML = REDES.map(r => `<a class="red" href="${r.url}" target="_blank" rel="noopener" style="--c:${r.c.startsWith('linear') ? '#dd2a7b' : r.c}">
+      <span class="ic" style="background:${r.c}"><svg viewBox="0 0 24 24">${ICON[r.k]}</svg></span>
+      <b>${r.nombre}</b>${seg[r.k] ? `<span class="n">${fmt(seg[r.k])}</span><span>${r.unidad}</span>` : `<span>${esc(r.txt)}</span>`}</a>`).join('');
+  // Horario: los próximos 7 días
+  const dias = [];
+  for (let i = 0; i < 7; i++) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); dias.push(d); }
+  $('horario').innerHTML = dias.map((d, i) => {
+    const h = D.horario.find(x => new Date(x.inicio).toDateString() === d.toDateString());
+    const nombre = i === 0 ? 'Hoy' : d.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
+    return h ? `<div class="dia${i === 0 ? ' hoy' : ''}"><div class="d">${nombre} ${d.getDate()}</div><div class="h">${hm(new Date(h.inicio))}</div><div class="j">${esc(h.juego || 'Variedad')}</div></div>`
+      : `<div class="dia libre${i === 0 ? ' hoy' : ''}"><div class="d">${nombre} ${d.getDate()}</div><div class="h">Descanso</div></div>`;
+  }).join('');
+  $('horaNota').textContent = 'Horas en tu zona horaria (' + Intl.DateTimeFormat().resolvedOptions().timeZone.replace('_', ' ') + ').';
+  // Clips
+  $('secClips').hidden = !D.clips.length;
+  $('clips').innerHTML = D.clips.map(c => `<a class="clip" href="https://www.youtube.com/shorts/${c.id}" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/${c.id}/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${c.id}/hqdefault.jpg'" alt="" loading="lazy">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0v12l10-6z"/></svg></span>
+      <span class="info">${esc(c.titulo)}<br><span class="v">${fmt(c.vistas || 0)} visitas</span></span></a>`).join('');
+  const a = new Date(D.actualizado);
+  $('act').textContent = 'Actualizado ' + a.toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+async function cargar() {
+  try {
+    const r = await fetch('datos.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+    pintar(await r.json());
+  } catch (e) { $('estadoTxt').textContent = 'Directo diario en Twitch'; }
+}
+cargar();
+setInterval(cargar, 120000);
+</script>
+</body>
+</html>
