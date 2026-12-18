@@ -1,17 +1,8 @@
 {
  "directo": {
-  "vivo": true,
-  "juego": "The Outlast Trials",
-  "titulo": "ARAM CAOS🔥DESPUÉS SEGUIMOS CON OUTLAST COOP🔥VARIETY STREAMER🔥LLEGAMOS A 170 FOLLOWS????🔥| !socials !discord !ig",
-  "desde": "2026-12-18T16:23:00Z"
+  "vivo": false
  },
  "horario": [
-  {
-   "inicio": "2026-12-18T17:00:00Z",
-   "fin": "2026-12-18T21:00:00Z",
-   "juego": null,
-   "titulo": "Directo diario"
-  },
   {
    "inicio": "2026-12-19T17:00:00Z",
    "fin": "2026-12-19T21:00:00Z",
@@ -45,6 +36,12 @@
   {
    "inicio": "2026-12-24T17:00:00Z",
    "fin": "2026-12-24T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  },
+  {
+   "inicio": "2026-12-25T17:00:00Z",
+   "fin": "2026-12-25T21:00:00Z",
    "juego": null,
    "titulo": "Directo diario"
   }
@@ -86,5 +83,5 @@
    "vistas": 1548
   }
  ],
- "actualizado": "2026-12-18T20:40:53+00:00"
+ "actualizado": "2026-12-18T21:01:00+00:00"
 }
