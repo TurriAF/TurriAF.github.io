@@ -4,12 +4,6 @@
  },
  "horario": [
   {
-   "inicio": "2026-12-29T17:00:00Z",
-   "fin": "2026-12-29T21:00:00Z",
-   "juego": null,
-   "titulo": "Directo diario"
-  },
-  {
    "inicio": "2026-12-30T17:00:00Z",
    "fin": "2026-12-30T21:00:00Z",
    "juego": null,
@@ -42,6 +36,12 @@
   {
    "inicio": "2027-01-04T17:00:00Z",
    "fin": "2027-01-04T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  },
+  {
+   "inicio": "2027-01-05T17:00:00Z",
+   "fin": "2027-01-05T21:00:00Z",
    "juego": null,
    "titulo": "Directo diario"
   }
@@ -83,5 +83,5 @@
    "vistas": 1247
   }
  ],
- "actualizado": "2026-12-29T19:48:15+00:00"
+ "actualizado": "2026-12-29T21:08:35+00:00"
 }
