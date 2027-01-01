@@ -2,10 +2,53 @@
  "directo": {
   "vivo": false
  },
- "horario": [],
+ "horario": [
+  {
+   "inicio": "2027-01-01T17:00:00Z",
+   "fin": "2027-01-01T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  },
+  {
+   "inicio": "2027-01-02T17:00:00Z",
+   "fin": "2027-01-02T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  },
+  {
+   "inicio": "2027-01-03T17:00:00Z",
+   "fin": "2027-01-03T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  },
+  {
+   "inicio": "2027-01-04T17:00:00Z",
+   "fin": "2027-01-04T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  },
+  {
+   "inicio": "2027-01-05T17:00:00Z",
+   "fin": "2027-01-05T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  },
+  {
+   "inicio": "2027-01-06T17:00:00Z",
+   "fin": "2027-01-06T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  },
+  {
+   "inicio": "2027-01-07T17:00:00Z",
+   "fin": "2027-01-07T21:00:00Z",
+   "juego": null,
+   "titulo": "Directo diario"
+  }
+ ],
  "seguidores": {
   "twitch": 165,
-  "youtube": 48,
+  "youtube": 49,
   "tiktok": 603
  },
  "clips": [
@@ -40,5 +83,5 @@
    "vistas": 1247
   }
  ],
- "actualizado": "2027-01-01T18:00:30+00:00"
+ "actualizado": "2027-01-01T18:10:35+00:00"
 }
